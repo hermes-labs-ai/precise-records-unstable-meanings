@@ -7,6 +7,13 @@ at https://hermes-labs.ai/research/precise-records-unstable-meanings or cite the
 
 This paper audits whether operational telemetry actually measures the sessions, tasks, outcomes, behaviors, and failure rates later attributed to it. It separates valid record-level quantities from unsupported construct-level interpretations and introduces a Telemetry-to-Claim Gate covering producer provenance, analytical unit, construct, population, observation window, denominator, validation evidence, and sensitivity.
 
+## Check one claim against a trace
+
+Use the Telemetry-to-Claim worksheet for a proposed finding. Identify the producer, metric, analytical unit, construct, population, time window, denominator and proposed interpretation. Record the supported wording, what remains unknown and what evidence would change the conclusion.
+
+- [Copy the worksheet](https://raw.githubusercontent.com/hermes-labs-ai/precise-records-unstable-meanings/e2b3502a0b9e345e4599114dfbf5767471be157b/supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/CLAIM-WORKSHEET.md)
+- [Worked examples covering mixed producers, transcript duration, detector output and a synthetic case](https://raw.githubusercontent.com/hermes-labs-ai/precise-records-unstable-meanings/e2b3502a0b9e345e4599114dfbf5767471be157b/supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/WORKED-EXAMPLES.md)
+
 ## Canonical identity
 
 - Title: Precise Records, Unstable Meanings: Measurement Validity and Unsupported Claims Derived from AI Agent Telemetry
