@@ -8,7 +8,20 @@ Canonical archival package for:
 > Unsupported Claims Derived from AI Agent Telemetry,” Zenodo
 > preprint (2026). <https://doi.org/10.5281/zenodo.21652317>
 
-## Start here
+## What can you claim from a trace?
+
+[Open the Telemetry-to-Claim worksheet](supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/CLAIM-WORKSHEET.md) · [See four worked examples](supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/WORKED-EXAMPLES.md)
+
+Start with one sentence you plan to publish. Identify who or what wrote
+the records, what each row represents and which outcomes you can verify.
+Use the worksheet to decide whether to publish, narrow or withhold
+the claim. Record what remains unknown.
+
+For example, the study found 28,055 ledger entries. Automatic retrieval
+accounted for 27,938 of them. The remaining 117 entries mixed several
+kinds of records. **The number of completed tasks remains unknown.**
+
+## Read and verify the paper
 
 1. Read the
    [primary paper PDF](precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf).
@@ -71,7 +84,7 @@ outcomes, or failure prevalence.
 - [.zenodo.json](.zenodo.json) — Zenodo deposit metadata mirroring the canonical record.
 - [llms.txt](llms.txt) — machine-readable summary for retrieval agents.
 - [LICENSE.md](LICENSE.md) — content and software licensing summary.
-- [SHA256SUMS](SHA256SUMS) — checksums for the tagged repository package. The
+- [SHA256SUMS](SHA256SUMS) — checksums for the files listed at this revision. The
   `SHA256SUMS` attached to the GitHub Release is a separate two-file manifest
   covering only the downloadable PDF and supplementary ZIP.
 
