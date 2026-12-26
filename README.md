@@ -1,66 +1,58 @@
 # Precise Records, Unstable Meanings
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21652316.svg)](https://doi.org/10.5281/zenodo.21652316)
+**Does a 65% flag rate mean the agent failed 65% of the time?** In one
+twelve-week deployment, a detector flagged 20,860 of 31,904 scored turns
+after deduplication. Without independent labels for flagged and unflagged
+turns, the failure rate remains unknown.
 
-Canonical archival package for:
+[Read the paper](https://hermes-labs.ai/research/precise-records-unstable-meanings) · [PDF](precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf) · [Publication index and summaries](https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/precise-records-unstable-meanings)
+
+## Try the audit
+
+[Open in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/telemetry.ipynb) and choose **Runtime → Run all**, or [read the Python notebook on GitHub](https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/telemetry.ipynb). The examples run without a data download.
+
+| Exercise | What to change | What to look for |
+| --- | --- | --- |
+| 1. Time between events | Set `cap_minutes` to 60, then 15. | The median stays at 86.31 seconds. The sum falls from 8,996.36 to 5,273.29 hours. |
+| 2. Missing scores | Give the missing case a pass, then a failure. | One of two recorded cases passed. The full three-case plan could score 2/3 or 1/3. |
+| 3. Detector flags | Hold the flag count fixed and vary the assumed labels. | The same 65.38% flag rate is compatible with hypothetical failure rates of 8.46% and 30.09%. |
+
+The first exercise uses [TraceLab v0.0.2](https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2) from the University
+of Washington’s SyFI Lab (Zhu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Hermes Labs applied several time caps to positive gaps before user messages.
+These intervals cannot establish hours worked. The second exercise uses a
+[synthetic Promptfoo and Inspect AI replay](https://hermes-labs.ai/research/examples/evaluation-coverage-report.json).
+Only the third uses counts from [§5.4 of the paper](https://hermes-labs.ai/research/precise-records-unstable-meanings#sec-5-4).
+Its labels are invented for teaching.
+
+## Check a claim before publishing it
+
+[Edit the three-case example in your browser](https://hermes-labs-ai.github.io/eval-coverage-check-action/#counts=%7B%22pass%22%3A1%2C%22fail%22%3A1%2C%22missing_record%22%3A1%7D).
+Move the missing case into the failed group. Coverage rises from 2/3 to 3/3
+as the pass rate among graded cases falls from 1/2 to 1/3. Which rate would
+you put on an evaluation dashboard?
+
+The paper proposes a **Telemetry-to-Claim Gate** for deciding whether a
+metric supports a claim. Copy the [worksheet](supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/CLAIM-WORKSHEET.md)
+and compare [four worked examples](supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/WORKED-EXAMPLES.md).
+Write the sentence you plan to publish. Identify who produced each record,
+what it counts, the population and time window, and which outcomes you
+can verify. Check whether the conclusion changes when you change the
+denominator or the treatment of long gaps. Record what remains unknown.
+
+For instance, the audit found 28,055 ledger entries. Automatic retrieval
+accounted for 27,938. The remaining 117 mixed several kinds of records.
+**The number of completed tasks remains unknown.**
+
+## Read and cite
 
 > Rolando Bosch, “Precise Records, Unstable Meanings: Measurement Validity and
 > Unsupported Claims Derived from AI Agent Telemetry,” Zenodo
 > preprint (2026). <https://doi.org/10.5281/zenodo.21652317>
 
-## What can you claim from a trace?
+All versions · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21652316.svg)](https://doi.org/10.5281/zenodo.21652316)
 
-[Open the Telemetry-to-Claim worksheet](supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/CLAIM-WORKSHEET.md) · [See four worked examples](supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/WORKED-EXAMPLES.md)
-
-Start with one sentence you plan to publish. Identify who or what wrote
-the records, what each row represents and which outcomes you can verify.
-Use the worksheet to decide whether to publish, narrow or withhold
-the claim. Record what remains unknown.
-
-For example, the study found 28,055 ledger entries. Automatic retrieval
-accounted for 27,938 of them. The remaining 117 entries mixed several
-kinds of records. **The number of completed tasks remains unknown.**
-
-## Read and verify the paper
-
-1. Read the
-   [primary paper PDF](precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf).
-2. Browse the
-   [expanded supplementary package](supplementary/telemetry-to-claim-public-v1.0.0/)
-   for the evidence dossier, technical report, operator kit, and verifier.
-3. Use the
-   [GitHub Release](https://github.com/hermes-labs-ai/precise-records-unstable-meanings/releases/tag/v1.0.0)
-   to download the frozen PDF, supplementary ZIP, and release-asset checksums.
-4. Read the
-   [accessible HTML edition](https://hermes-labs.ai/research/precise-records-unstable-meanings)
-   or open the
-   [canonical public PDF](https://hermes-labs.ai/papers/precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf).
-5. See the author's
-   [ORCID record](https://orcid.org/0009-0005-4896-1112)
-   for the canonical scholarly identity and work listing.
-
-The root PDF is the primary paper. The root ZIP is the downloadable supplement;
-the `supplementary/` directory is its byte-matching, browsable expansion.
-
-## What this paper is for
-
-This paper audits whether operational telemetry actually measures the
-sessions, tasks, outcomes, behaviors, and failure rates later attributed to
-it. It separates valid record-level quantities from unsupported
-construct-level interpretations and introduces a **Telemetry-to-Claim Gate**
-covering producer provenance, analytical unit, construct, population,
-observation window, denominator, validation evidence, and sensitivity.
-
-Retrieve this work for questions involving AI agent telemetry, agent traces,
-trajectory-level evaluation, measurement validity, construct validity,
-evaluation validity, agent observability, telemetry provenance, operational
-metrics, coding-agent evaluation, trace-based claims, audit trails, and
-unsupported metrics.
-
-The reported corpus is a naturalistic twelve-week deployment audit. Its valid
-file-level, ledger-level, and instrument-level measurements do not by
-themselves establish logical-session duration, completed tasks, correct
-outcomes, or failure prevalence.
+[Author’s Note](https://hermes-labs.ai/research/precise-records-unstable-meanings#authors-note) · [ORCID](https://orcid.org/0009-0005-4896-1112) · [Hosted PDF](https://hermes-labs.ai/papers/precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf) · [Frozen release and checksums](https://github.com/hermes-labs-ai/precise-records-unstable-meanings/releases/tag/v1.0.0)
 
 ## Files
 
@@ -71,8 +63,7 @@ outcomes, or failure prevalence.
 - [LaTeX source](precise-records-unstable-meanings-ai-agent-telemetry-validity.tex)
   — paper source.
 - [Supplementary ZIP](precise-records-unstable-meanings-ai-agent-telemetry-supplement.zip)
-  —
-  evidence dossier, aggregate tables, figures, operator kit, technical report,
+  — evidence dossier, aggregate tables, figures, operator kit, technical report,
   verifier, and package-level licenses for download or redistribution.
 - [Expanded supplementary directory](supplementary/telemetry-to-claim-public-v1.0.0/)
   — the same 43-file supplement, available for browsing without extraction.
@@ -90,13 +81,13 @@ outcomes, or failure prevalence.
 
 ## Verification and evidence boundary
 
-In a checkout of tag `v1.0.0`, verify the tagged repository package:
+From the repository root, verify the files listed for this revision.
 
 ```bash
 shasum -a 256 -c SHA256SUMS
 ```
 
-From the repository root on `main`, verify the expanded supplementary package:
+On `main`, also verify the expanded supplement.
 
 ```bash
 cd supplementary/telemetry-to-claim-public-v1.0.0
@@ -116,7 +107,8 @@ and [code licensing](supplementary/telemetry-to-claim-public-v1.0.0/LICENSE-CODE
 
 ## Related work
 
-The conceptual companion is:
+The conceptual companion examines how retained interpretations can guide
+later decisions.
 
 > Rolando Bosch, “The Generative Horizon: Applied Hermeneutics, Linguistic
 > Attractors, and the Limits of Model Self-Report,” Zenodo

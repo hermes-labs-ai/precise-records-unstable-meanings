@@ -7,6 +7,15 @@ at https://hermes-labs.ai/research/precise-records-unstable-meanings or cite the
 
 This paper audits whether operational telemetry actually measures the sessions, tasks, outcomes, behaviors, and failure rates later attributed to it. It separates valid record-level quantities from unsupported construct-level interpretations and introduces a Telemetry-to-Claim Gate covering producer provenance, analytical unit, construct, population, observation window, denominator, validation evidence, and sensitivity.
 
+## Run the examples
+
+- [Open in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/telemetry.ipynb) and select Runtime → Run all.
+- [Read the Python notebook](https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/telemetry.ipynb).
+- [Check the synthetic Promptfoo and Inspect AI report](https://hermes-labs.ai/research/examples/evaluation-coverage-report.json).
+- [Edit the three-case example in the browser](https://hermes-labs-ai.github.io/eval-coverage-check-action/#counts=%7B%22pass%22%3A1%2C%22fail%22%3A1%2C%22missing_record%22%3A1%7D).
+
+Exercise 1 applies gap caps to TraceLab v0.0.2, a separate dataset from the University of Washington’s SyFI Lab (Zhu et al.). Exercise 2 uses synthetic results with one missing case. Exercise 3 uses the paper’s detector counts after deduplication (20,860 flagged out of 31,904 scored turns). The two sets of behavioral labels are hypothetical. The 65.38% flag rate cannot establish failure prevalence.
+
 ## Check one claim against a trace
 
 Use the Telemetry-to-Claim worksheet for a proposed finding. Identify the producer, metric, analytical unit, construct, population, time window, denominator and proposed interpretation. Record the supported wording, what remains unknown and what evidence would change the conclusion.
@@ -21,8 +30,9 @@ Use the Telemetry-to-Claim worksheet for a proposed finding. Identify the produc
 - DOI (concept, version-independent): 10.5281/zenodo.21652316
 - DOI (current version): 10.5281/zenodo.21652317
 - Publication date: 2026-07-30
-- License: CC BY 4.0
+- License: CC BY 4.0 for the paper and aggregate evidence. The verifier and rendering software in the supplement use the MIT license.
 - Canonical HTML edition: https://hermes-labs.ai/research/precise-records-unstable-meanings
+- Author’s Note on AI-assisted composition: https://hermes-labs.ai/research/precise-records-unstable-meanings#authors-note
 - Hosted PDF: https://hermes-labs.ai/papers/precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf
 - Publication index entry: https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/precise-records-unstable-meanings
 - Repository: https://github.com/hermes-labs-ai/precise-records-unstable-meanings
@@ -40,6 +50,6 @@ line, or the unrelated `hermes-agent` project.
 
 ## Citation
 
-See CITATION.cff and CITATION.bib in this repository, or:
+The citation below uses the version DOI, as do CITATION.cff and CITATION.bib in this repository.
 
-Bosch, R. (2026). Precise Records, Unstable Meanings: Measurement Validity and Unsupported Claims Derived from AI Agent Telemetry. Zenodo. https://doi.org/10.5281/zenodo.21652316
+Bosch, R. (2026). Precise Records, Unstable Meanings: Measurement Validity and Unsupported Claims Derived from AI Agent Telemetry. Zenodo. https://doi.org/10.5281/zenodo.21652317

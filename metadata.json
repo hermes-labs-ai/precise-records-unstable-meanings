@@ -62,7 +62,8 @@
     {
       "@type": "MediaObject",
       "encodingFormat": "application/pdf",
-      "name": "precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf"
+      "name": "precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf",
+      "contentUrl": "https://hermes-labs.ai/papers/precise-records-unstable-meanings-ai-agent-telemetry-validity.pdf"
     },
     {
       "@type": "MediaObject",
@@ -78,6 +79,15 @@
       "@type": "MediaObject",
       "encodingFormat": "application/zip",
       "name": "precise-records-unstable-meanings-ai-agent-telemetry-supplement.zip"
+    }
+  ],
+  "url": "https://hermes-labs.ai/research/precise-records-unstable-meanings",
+  "subjectOf": [
+    {
+      "@type": "LearningResource",
+      "name": "What does the telemetry actually measure?",
+      "url": "https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/telemetry.ipynb",
+      "learningResourceType": "Jupyter notebook"
     }
   ]
 }
